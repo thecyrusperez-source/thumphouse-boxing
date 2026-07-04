@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { useLang } from "../../hooks/useLang";
-import { visibleCaseStudies } from "../../content/caseStudies";
+import { srcSetFor, visibleCaseStudies } from "../../content/caseStudies";
 import SectionHeader from "./SectionHeader";
 
 export default function WorkGrid() {
@@ -30,6 +30,8 @@ export default function WorkGrid() {
                 <div className="overflow-hidden border border-hairline bg-surface transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
                   <img
                     src={cs.screenshot}
+                    srcSet={srcSetFor(cs.screenshot)}
+                    sizes="(max-width: 768px) 100vw, 720px"
                     alt={`${cs.client} — website screenshot`}
                     width={1600}
                     height={1000}

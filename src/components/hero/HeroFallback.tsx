@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { useLang } from "../../hooks/useLang";
-import { gallerySlabs } from "../../content/caseStudies";
+import { gallerySlabs, srcSetFor } from "../../content/caseStudies";
 
 /**
  * Static gallery: same slabs, same content, no camera. Serves reduced-motion
@@ -24,6 +24,8 @@ export default function HeroFallback() {
             <div className="overflow-hidden border border-hairline bg-surface">
               <img
                 src={slab.image}
+                srcSet={srcSetFor(slab.image)}
+                sizes="(max-width: 896px) 100vw, 832px"
                 alt={`${slab.title} — website screenshot`}
                 width={1600}
                 height={1000}

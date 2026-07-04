@@ -2,7 +2,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { motion } from "motion/react";
 import Seo from "../lib/Seo";
 import { useLang } from "../hooks/useLang";
-import { getCaseStudy, getNextCaseStudy } from "../content/caseStudies";
+import { getCaseStudy, getNextCaseStudy, srcSetFor } from "../content/caseStudies";
 
 function Narrative({ label, text }: { label: string; text: string }) {
   return (
@@ -87,6 +87,8 @@ export default function CaseStudyPage() {
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <motion.img
           src={cs.screenshot}
+          srcSet={srcSetFor(cs.screenshot)}
+          sizes="(max-width: 1280px) 100vw, 1216px"
           alt={`${cs.client} — homepage`}
           width={1600}
           height={1000}
@@ -109,6 +111,8 @@ export default function CaseStudyPage() {
               <motion.img
                 key={src}
                 src={src}
+                srcSet={srcSetFor(src)}
+                sizes="(max-width: 1280px) 100vw, 1216px"
                 alt={`${cs.client} — site detail ${i + 1}`}
                 width={1600}
                 height={1000}

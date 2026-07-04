@@ -7,8 +7,7 @@ import {
   useState,
 } from "react";
 import { Link } from "react-router-dom";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "motion/react";
 import { useLang } from "../../hooks/useLang";
 import { supportsWebGL } from "../../hooks/useWebGL";
@@ -16,8 +15,6 @@ import { gallerySlabs } from "../../content/caseStudies";
 import HeroFallback from "./HeroFallback";
 
 const GalleryScene = lazy(() => import("./GalleryScene"));
-
-gsap.registerPlugin(ScrollTrigger);
 
 function useIsSmallScreen() {
   const [small, setSmall] = useState(
@@ -79,27 +76,41 @@ export default function Hero() {
   useEffect(() => {
     if (!use3D || !wrapperRef.current) return;
     const n = gallerySlabs.length;
-    const st = ScrollTrigger.create({
-      trigger: wrapperRef.current,
-      start: "top top",
-      end: "bottom bottom",
-      scrub: true,
-      onUpdate: (self) => {
-        progressRef.current = self.progress;
-        // Headline + scroll hint dissolve as the walk begins.
-        const fade = Math.max(0, 1 - self.progress * 7);
-        if (headlineRef.current) {
-          headlineRef.current.style.opacity = String(fade);
-        }
-        if (hintRef.current) {
-          hintRef.current.style.opacity = String(fade);
-        }
-        // Which slab is centered right now (-1 = still on the headline).
-        const idx = Math.round(self.progress * (n + 1)) - 1;
-        setActiveSlab(Math.min(idx, n - 1));
-      },
-    });
-    return () => st.kill();
+    let st: ScrollTriggerType | undefined;
+    let cancelled = false;
+    // GSAP only rides along on the 3D path — keep it out of the main bundle.
+    void (async () => {
+      const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
+      if (cancelled || !wrapperRef.current) return;
+      gsap.registerPlugin(ScrollTrigger);
+      st = ScrollTrigger.create({
+        trigger: wrapperRef.current,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: true,
+        onUpdate: (self) => {
+          progressRef.current = self.progress;
+          // Headline + scroll hint dissolve as the walk begins.
+          const fade = Math.max(0, 1 - self.progress * 7);
+          if (headlineRef.current) {
+            headlineRef.current.style.opacity = String(fade);
+          }
+          if (hintRef.current) {
+            hintRef.current.style.opacity = String(fade);
+          }
+          // Which slab is centered right now (-1 = still on the headline).
+          const idx = Math.round(self.progress * (n + 1)) - 1;
+          setActiveSlab(Math.min(idx, n - 1));
+        },
+      });
+    })();
+    return () => {
+      cancelled = true;
+      st?.kill();
+    };
   }, [use3D]);
 
   if (!use3D) {

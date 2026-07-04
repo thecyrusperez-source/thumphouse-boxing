@@ -142,6 +142,11 @@ export const caseStudies: CaseStudy[] = [
 
 export const visibleCaseStudies = caseStudies.filter((c) => !c.hidden);
 
+/** Screenshots ship in 1600w + 800w pairs (foo.webp / foo-800.webp). */
+export function srcSetFor(src: string): string {
+  return `${src.replace(/\.webp$/, "-800.webp")} 800w, ${src} 1600w`;
+}
+
 export function getCaseStudy(slug: string): CaseStudy | undefined {
   return caseStudies.find((c) => c.slug === slug && !c.hidden);
 }

@@ -37,7 +37,7 @@ export default function Footer() {
               EMAIL
             </a>
           </div>
-          <p className="font-mono text-xs text-muted/70">
+          <p className="font-mono text-xs text-muted">
             © {year} {t.footer.rights} — Humacao, PR
           </p>
         </div>
