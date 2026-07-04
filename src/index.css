@@ -1,0 +1,154 @@
+@import "@fontsource-variable/fraunces/opsz.css";
+@import "@fontsource-variable/fraunces/opsz-italic.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "tailwindcss";
+
+@theme {
+  /* Black studio, gold as light */
+  --color-void: #060605;
+  --color-base: #0b0a08;
+  --color-surface: #141210;
+  --color-surface-2: #1a1714;
+  --color-cream: #f5f1e8;
+  --color-muted: #9a938a;
+  --color-hairline: rgba(201, 162, 74, 0.12);
+  --color-gold-champagne: #f5e6b8;
+  --color-gold: #c9a24a;
+  --color-gold-bronze: #7a5b22;
+
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Geist Variable", "Inter Tight", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "JetBrains Mono", monospace;
+
+  --text-hero: clamp(3.5rem, 9vw, 9rem);
+  --text-display: clamp(2.25rem, 5vw, 4.5rem);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-base);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-gold-bronze);
+    color: var(--color-cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@utility font-display-light {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144;
+  font-weight: 340;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
+}
+
+/* Gold as a material: gradient always, never a flat fill */
+@utility gold-material {
+  background-image: linear-gradient(
+    105deg,
+    #f5e6b8,
+    #c9a24a 45%,
+    #7a5b22 70%,
+    #c9a24a 85%,
+    #f5e6b8
+  );
+  background-size: 250% 100%;
+  background-position: 0% 50%;
+}
+
+@utility gold-text {
+  background-image: linear-gradient(
+    105deg,
+    #f5e6b8,
+    #c9a24a 45%,
+    #7a5b22 70%,
+    #c9a24a 85%,
+    #f5e6b8
+  );
+  background-size: 250% 100%;
+  background-position: 0% 50%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility gold-shimmer {
+  animation: gold-sweep 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes gold-sweep {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-shimmer {
+    animation: none;
+  }
+}
+
+/* Link underline wipe, gold */
+@utility link-gold {
+  background-image: linear-gradient(105deg, #f5e6b8, #c9a24a 60%, #7a5b22);
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  padding-bottom: 2px;
+}
+
+.link-gold:hover,
+.link-gold:focus-visible {
+  background-size: 100% 1px;
+}
+
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-\[caption-in_0\.7s_ease_both\] {
+    animation: none;
+  }
+}
+
+/* Mono eyebrow label */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}

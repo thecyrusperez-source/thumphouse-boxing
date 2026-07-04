@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#060605" />
+    <title>Cyrus Web Design — Web design & digital marketing, Humacao PR</title>
+    <meta
+      name="description"
+      content="Cyrus Web Design builds cinematic websites and runs digital marketing for local businesses and combat-sports brands. Humacao, Puerto Rico. EN/ES."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Cyrus Web Design" />
+    <meta
+      property="og:description"
+      content="Cinematic websites and digital marketing for local businesses and combat-sports brands. Humacao, Puerto Rico."
+    />
+    <meta property="og:image" content="/og-cover.jpg" />
+    <link rel="alternate" hreflang="en" href="/" />
+    <link rel="alternate" hreflang="es" href="/" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Static mirror so Netlify detects the SPA-rendered contact form at build time -->
+    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+    </form>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
